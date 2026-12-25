@@ -1,0 +1,25 @@
+[package]
+name = "fair-shake"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+authors = ["Casey Digennaro"]
+license = "MIT"
+description = "Fair, auditable selection: unbiased shuffling and integer-weighted picks, verifiable with commit-reveal"
+repository = "https://github.com/SuperInstance/fair-shake"
+documentation = "https://docs.rs/fair-shake"
+homepage = "https://github.com/SuperInstance/fair-shake"
+readme = "README.md"
+keywords = ["fairness", "random", "shuffle", "audit", "selection"]
+categories = ["algorithms", "science", "cryptography"]
+exclude = ["target/", ".git/", ".github/"]
+
+[dependencies]
+# Zero dependencies — pure Rust, no unsafe code.
+
+[dev-dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
