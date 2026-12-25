@@ -3,6 +3,29 @@
 **Fair, auditable selection.** Shake a list into a reproducible order, and be
 able to prove afterwards that the order was fixed in advance.
 
+## Install
+
+```sh
+cargo add fair-shake
+```
+
+or in Cargo.toml:
+
+```toml
+[dependencies]
+fair-shake = "0.1.1"
+```
+
+Latest release: **0.1.1** — [docs.rs](https://docs.rs/fair-shake) · [source](https://github.com/SuperInstance/fair-shake) · [CHANGELOG](CHANGELOG.md)
+
+## Version history
+
+| Version | Released | What changed |
+|---|---|---|
+| 0.1.1 | 2026-12-25 | Released 2026-12-25. |
+| 0.1.0 | 2026-12-25 | `shake` / `shake_owned` — Fisher-Yates ordering driven by a 32-byte seed `fair_index` — a uniform index into `0..n` |
+
+
 Most "pick a random one" code is a source of quiet unfairness. `rand % n`
 favours the first few indices. A seed published alongside the result invites a
 retry. And afterwards, nobody can check what actually happened.
