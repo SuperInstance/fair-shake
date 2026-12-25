@@ -42,6 +42,23 @@ order?* — and answers it three ways:
 
 Zero dependencies. No `unsafe` code.
 
+## Why This Exists
+
+Most "pick a random one" code is a source of quiet unfairness. `rand % n`
+favours the first few indices, a seed published alongside the result invites a
+retry, and afterwards nobody can check what actually happened. `fair-shake`
+asks one narrow question — *given a secret seed, what is the order?* — and
+answers it three ways: unbiased, reproducible, and verifiable.
+
+## Core Concepts
+
+- **`Seed`** — the secret half of a draw: 32 bytes, or a passphrase hashed
+- **`Commitment`** — `SHA-256(seed)`, safe to publish before the draw
+- **`Shaken`** — the order, the items in it, and `verify()` to check both
+- **`Audit`** — a publishable record: commitment, order, winner
+- **`weighted_shake`** — selection in proportion to an integer weight
+- **`fair_index`** — one uniform index out of `n`
+
 ## Quick start
 
 ```rust
